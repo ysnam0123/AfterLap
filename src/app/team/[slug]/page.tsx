@@ -27,7 +27,6 @@ export default function Page() {
     () => teamDetailData?.seasons.map((s) => s.year) ?? [],
     [teamDetailData?.seasons],
   );
-  const [opened, setOpened] = useState(false);
   const [selectedYear, setSelectedYear] = useState(2026);
   const team = teams2026.find((t) => t.team_slug === params.slug);
   const seasonData = teamDetailData?.seasons.find(
@@ -92,8 +91,6 @@ export default function Page() {
           </div>
           <div className="my-3">
             <SeasonChangeButton
-              opened={opened}
-              setOpenedAction={setOpened}
               years={seasonYears}
               selectedYear={selectedYear}
               setSelectedYearAction={setSelectedYear}

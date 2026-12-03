@@ -1,14 +1,10 @@
-'use client';
-
 import { countryCodeFlags } from '@/images/flags';
 import { GrandPrixCardProps } from '@/types/meeting';
 import { formatDateTime } from '@/utils/time';
-
 import Image from 'next/image';
-import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 
 export default function GrandPrixCard({ meetingInfo }: GrandPrixCardProps) {
-  const router = useRouter();
   const flagSrc = countryCodeFlags[meetingInfo.country_code];
   const krStatus = () => {
     switch (meetingInfo.status) {
@@ -31,8 +27,8 @@ export default function GrandPrixCard({ meetingInfo }: GrandPrixCardProps) {
 
   return (
     <>
-      <div
-        onClick={() => router.push(`/season/${meetingInfo.meeting_key}`)}
+      <Link
+        href={`/season/${meetingInfo.meeting_key}`}
         className="flex min-h-37.5 w-full cursor-pointer flex-col rounded-[10px] border border-(--color-card-border) bg-(--color-card-bg) p-4.5 font-semibold shadow-(--shadow-soft) transition hover:bg-(--color-card-hover) hover:shadow-(--shadow-strong) sm:h-48"
       >
         <p className="mb-2 text-[10px] text-[#8B8B8B] sm:text-[12px]">
@@ -75,7 +71,7 @@ export default function GrandPrixCard({ meetingInfo }: GrandPrixCardProps) {
             />
           </div>
         </div>
-      </div>
+      </Link>
     </>
   );
 }

@@ -6,7 +6,7 @@ import SessionBox from './SessionBox';
 interface PageProps {
   data: NextMeeting | null;
   liveSession: LiveSession | null;
-  upcomingSession: Session;
+  upcomingSession?: Session;
 }
 export default function NextSessionServer({
   data,

@@ -45,26 +45,23 @@ AfterLap은 **레이스 흐름을 한 화면에서 파악**할 수 있도록 설
 
 ```mermaid
 flowchart TD
-    A[사용자 브라우저] -->|데이터 요청| B[Next.js BFF\nroute.ts]
+    A[사용자 브라우저] -->|데이터 요청\nReact Query · 실패 시 retry 3| B[Next.js BFF\nroute.ts]
 
     B -->|1순위: 캐시 확인| C[(Supabase DB)]
 
     C -->|캐시 HIT| G[데이터 반환]
-    C -->|캐시 MISS| D[외부 F1 API]
+    C -->|캐시 MISS\nEnsure 패턴| D[외부 F1 API 1회 호출]
 
-    D -->|응답 성공| E[Supabase Upsert\n캐시 갱신]
-    D -->|응답 실패| F[최대 3회 재시도\nEnsure Pattern]
+    D -->|응답 성공| E[Supabase Upsert\n캐시 갱신 후 재조회]
+    D -->|응답 실패| H[빈 배열 반환·로깅]
 
     E --> G
-    F -->|재시도 성공| E
-    F -->|최종 실패| H[에러 처리]
-
     G --> A
 
     style B fill:#1D9E75,color:#fff
     style C fill:#185FA5,color:#fff
     style D fill:#854F0B,color:#fff
-    style F fill:#A32D2D,color:#fff
+    style H fill:#A32D2D,color:#fff
 ```
 
 ## 🖼️ Preview
@@ -103,7 +100,7 @@ flowchart TD
 - View 수정만으로 집계 로직 변경 가능 (배포 불필요)
 
 **결과:**
-- 프론트엔드 집계 로직 0줄
+- 레이스 요약의 5개 API JOIN/집계를 프론트엔드에서 제거 (DB View로 이전)
 - 초기 로딩 시간 대폭 개선
 
 ---
@@ -114,11 +111,11 @@ flowchart TD
 - 5개 API를 Promise.all로 동시 호출 → Rate Limit(6 req/sec) 초과로 일부 요청 실패
 
 **해결:**
-- React Query의 enabled 옵션으로 API 호출 순서 제어
-- 200ms 간격으로 API 호출 분산
+- 외부 F1 API는 클라이언트가 직접 호출하지 않고 BFF(route.ts)에서만 호출 → Supabase에 캐싱(Ensure 패턴), 캐시 HIT 시 외부 API를 호출하지 않아 호출량 자체를 감소
+- React Query `enabled` 옵션으로 선행 조건(세션 종료 여부·session_key 존재 등)이 충족된 쿼리만 조건부 실행 → 불필요한 동시 호출 방지
 
 **결과:**
-- 배포 후 3개월간 Rate Limit 에러 0건
+- 외부 API 직접 호출 지점을 서버로 일원화, 클라이언트의 동시 호출로 인한 Rate Limit 발생 제거
 
 ---
 

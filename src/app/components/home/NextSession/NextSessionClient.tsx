@@ -7,7 +7,7 @@ import SessionBox from './SessionBox';
 
 interface PageProps {
   initialSessions?: Session[];
-  upcomingSessionKey: number;
+  upcomingSessionKey?: number;
 }
 export default function NextSessionClient({
   initialSessions,
@@ -15,9 +15,10 @@ export default function NextSessionClient({
 }: PageProps) {
   const [seeAll, setSeeAll] = useState(false);
 
-  const restSessions = initialSessions?.filter(
-    (s) => s.session_key !== upcomingSessionKey,
-  );
+  const restSessions =
+    upcomingSessionKey === undefined
+      ? initialSessions
+      : initialSessions?.filter((s) => s.session_key !== upcomingSessionKey);
 
   return (
     <>

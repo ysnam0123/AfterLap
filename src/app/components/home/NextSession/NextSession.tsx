@@ -6,8 +6,8 @@ interface PageProps {
   data: NextMeeting | null;
   liveSession: LiveSession | null;
   initialSessions?: Session[];
-  upcomingSession: Session;
-  upcomingSessionKey: number;
+  upcomingSession?: Session;
+  upcomingSessionKey?: number;
 }
 export default function NextSession({
   data,

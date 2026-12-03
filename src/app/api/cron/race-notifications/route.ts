@@ -34,21 +34,21 @@ function buildPayload(meeting: Meeting, type: NotifyType) {
     case '30min_before':
       return {
         title: '⏰ 레이스 30분 전',
-        body: `${meeting.meeting_name} 곧 시작합니다.`,
+        body: `${meeting.meeting_name}가 곧 시작합니다.`,
         url: `/season/${meeting.meeting_key}`,
         tag: `m${meeting.meeting_key}-30`,
       };
     case 'race_start':
       return {
         title: '🏁 레이스 시작',
-        body: `${meeting.meeting_name} 그린 라이트!`,
+        body: `${meeting.meeting_name}`,
         url: `/season/${meeting.meeting_key}`,
         tag: `m${meeting.meeting_key}-start`,
       };
     case 'race_end':
       return {
         title: '🏆 레이스 종료',
-        body: `${meeting.meeting_name} 결과를 확인해보세요.`,
+        body: `${meeting.meeting_name} 결과가 곧 업데이트됩니다.`,
         url: `/season/${meeting.meeting_key}`,
         tag: `m${meeting.meeting_key}-end`,
       };
@@ -173,9 +173,9 @@ async function fanOutToSubscribers(
     .select(`user_id, ${prefColumn}`)
     .eq(prefColumn, true);
 
-  const eligibleUserIds = (
-    (prefRows ?? []) as Array<{ user_id: string }>
-  ).map((r) => r.user_id);
+  const eligibleUserIds = ((prefRows ?? []) as Array<{ user_id: string }>).map(
+    (r) => r.user_id,
+  );
 
   if (eligibleUserIds.length === 0) return 0;
 

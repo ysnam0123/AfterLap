@@ -14,9 +14,10 @@ import RankingSkeleton from './components/home/skeleton/RankingSkeleton';
 import TeamListSkeleton from './components/home/skeleton/TeamListSkeleton';
 import PredictionCTA from './components/home/PredictionCTA';
 
+export const dynamic = 'force-dynamic';
+
 export default async function Page() {
   const nextMeeting = await getNextMeeting();
-
   const [liveSession, initialSessions] = await Promise.all([
     getLiveSession(),
     nextMeeting?.meeting_key
@@ -37,7 +38,7 @@ export default async function Page() {
           liveSession={liveSession}
           initialSessions={initialSessions}
           upcomingSession={upcomingSession}
-          upcomingSessionKey={upcomingSession.session_key}
+          upcomingSessionKey={upcomingSession?.session_key}
         />
       </div>
       <PredictionCTA nextMeeting={nextMeeting} />

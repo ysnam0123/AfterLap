@@ -1,15 +1,12 @@
-'use client';
-
 import { countryCodeFlags } from '@/images/flags';
 import { GrandPrixCardProps } from '@/types/meeting';
 import { formatDateTime } from '@/utils/time';
 import Image from 'next/image';
-import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 
 export default function GrandPrixCardWithPodium({
   meetingInfo,
 }: GrandPrixCardProps) {
-  const router = useRouter();
   const flagSrc = countryCodeFlags[meetingInfo.country_code];
   const krStatus = () => {
     switch (meetingInfo.status) {
@@ -45,9 +42,9 @@ export default function GrandPrixCardWithPodium({
 
   return (
     <>
-      <div
-        onClick={() => router.push(`/season/${meetingInfo.meeting_key}`)}
-        className="flex min-h-37.5 w-full cursor-pointer flex-col justify-between rounded-[12px] border border-(--color-card-border) bg-(--color-card-bg) p-4.5 font-semibold shadow-(--shadow-soft) transition hover:bg-(--color-card-hover) hover:shadow-(--shadow-strong) sm:min-h-48"
+      <Link
+        href={`/season/${meetingInfo.meeting_key}`}
+        className="flex min-h-37.5 w-full cursor-pointer flex-col justify-between rounded-2xl border border-(--color-card-border) bg-(--color-card-bg) p-4.5 font-semibold shadow-(--shadow-soft) transition hover:bg-(--color-card-hover) hover:shadow-(--shadow-strong) sm:min-h-48"
       >
         <div className="mb-2.5 flex items-center justify-between sm:mb-5">
           <div className="flex flex-col gap-3">
@@ -98,7 +95,7 @@ export default function GrandPrixCardWithPodium({
             </div>
           ))}
         </div>
-      </div>
+      </Link>
     </>
   );
 }
